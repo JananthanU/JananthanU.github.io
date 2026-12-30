@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jananthan Uthayakumar, Data Science</title>
-<meta name="description" content="Data Science projects by Jananthan Uthayakumar: causal inference on medical cohorts, time-series forecasting, image captioning and CNN experiments, each with code and measured results.">
+<meta name="description" content="Data Science projects by Jananthan Uthayakumar: a RAG assistant for banking regulation, causal inference on medical cohorts, time-series forecasting, image captioning and CNN experiments, each with code and measured results.">
 <meta property="og:title" content="Jananthan Uthayakumar, Data Science">
-<meta property="og:description" content="Five data science projects with code, results and their limitations.">
+<meta property="og:description" content="Six data science projects with code, results and their limitations.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#E7EDFB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1524" media="(prefers-color-scheme: dark)">
@@ -332,8 +332,34 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
     <div class="wrap">
       <div class="sec-head">
         <h2>Projects</h2>
-        <p>Five projects with full code on GitHub. Every README lists the limitations next to the results.</p>
+        <p>Six projects with full code on GitHub. Every README lists the limitations next to the results.</p>
       </div>
+
+      <!-- ============ Project: FINMA RAG assistant ============ -->
+      <article class="project" id="finma-rag">
+        <header class="p-head">
+          <p class="p-topic">Generative AI</p>
+          <h3>RAG assistant for FINMA circulars</h3>
+          <p class="p-what">Answers questions about Swiss banking regulation in German, names the circular and margin number behind every answer, and refuses if the documents offer no basis.</p>
+          <p class="p-result">Prompt and search changes cut wrong refusals from 8 to 3 of 16 answerable questions. All 4 unanswerable questions are still refused.</p>
+        </header>
+        <figure class="p-fig panel">
+          <p class="panel-title">Answerable questions refused by mistake</p>
+          <p class="panel-sub">Of 16 test questions, lower is better. Version in use highlighted.</p>
+          <div class="plot" style="--label-w:9.5rem"><div class="grid" aria-hidden="true"><i style="left:0%"></i><i style="left:25%"></i><i style="left:50%"></i><i style="left:75%"></i><i style="left:100%"></i></div><div class="row" title="First version, 5 sections: 8 of 16"><span class="row-label">First version<small>5 sections</small></span><span class="track"><span class="bar" style="width:50.000%"></span></span><span class="val">8 of 16</span></div><div class="row" title="Current version, 10 sections: 7 of 16"><span class="row-label">Current version<small>10 sections</small></span><span class="track"><span class="bar" style="width:43.750%"></span></span><span class="val">7 of 16</span></div><div class="row" title="Current version, 5 sections: 3 of 16"><span class="row-label">Current version<small>5 sections</small></span><span class="track"><span class="bar is-hi" style="width:18.750%"></span></span><span class="val">3 of 16</span></div><div class="axis" aria-hidden="true"><span class="axis-ticks"><span style="left:0%">0</span><span style="left:25%">4</span><span style="left:50%">8</span><span style="left:75%">12</span><span style="left:100%">16</span></span></div></div>
+          <details class="data"><summary>Show all metrics</summary><div class="table-scroll"><table><thead><tr><th scope="col">Metric</th><th scope="col" class=num>First version</th><th scope="col" class=num>Current version</th></tr></thead><tbody><tr><th scope="row">Correct source in top 5</th><td class="num">14 of 16</td><td class="num">13 of 16</td></tr><tr><th scope="row">MRR</th><td class="num">0.65</td><td class="num">0.71</td></tr><tr><th scope="row">Unanswerable, refused</th><td class="num">4 of 4</td><td class="num">4 of 4</td></tr><tr><th scope="row">Answerable, refused by mistake</th><td class="num">8 of 16</td><td class="num">3 of 16</td></tr></tbody></table><table><thead><tr><th scope="col">Search variant</th><th scope="col" class=num>Top 5</th><th scope="col" class=num>MRR</th></tr></thead><tbody><tr><th scope="row">Keyword, BM25</th><td class="num">10 of 16</td><td class="num">0.59</td></tr><tr><th scope="row">Vector, text only</th><td class="num">14 of 16</td><td class="num">0.65</td></tr><tr><th scope="row">Vector, with title and chapter (in use)</th><td class="num">13 of 16</td><td class="num">0.71</td></tr><tr><th scope="row">Hybrid</th><td class="num">13 of 16</td><td class="num">0.61</td></tr></tbody></table></div></details>
+        </figure>
+        <div class="p-body">
+          <p>With 10 instead of 5 sections the search finds the correct source for every question, but the small model then refuses more often. A valid source does not guarantee a correct answer: asked which banks need a risk committee, the model still cites a real passage for a wrong claim. The 20 questions were also used to improve the system, so the values are optimistic.</p>
+          <dl class="spec">
+            <dt>Data</dt><dd>Four FINMA circulars, 331 sections, one per margin number</dd>
+            <dt>Methods</dt><dd>Position-based PDF parsing, vector search, source check in code, keyword and hybrid search as comparison</dd>
+            <dt>Operation</dt><dd>FastAPI and Docker. GitHub Actions stops if the search quality drops.</dd>
+          </dl>
+          <ul class="tags"><li>RAG</li><li>LangChain</li><li>Chroma</li><li>Ollama</li><li>FastAPI</li><li>LLM evaluation</li></ul>
+          <a class="repo" href="https://github.com/JananthanU/finma-rag-assistant">Code and README on GitHub</a>
+        </div>
+      </article>
 
       <!-- ============ Project: right heart catheterization ============ -->
       <article class="project" id="heart-catheter">
@@ -466,7 +492,7 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
         </div>
       </article>
 
-      <!-- To add a project (e.g. the LLM/RAG project), copy one <article class="project"> block above,
+      <!-- To add a project, copy one <article class="project"> block above,
            change the id, texts, tags and repo link, and replace the figure content. -->
     </div>
   </section>
